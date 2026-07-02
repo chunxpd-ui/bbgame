@@ -1,0 +1,173 @@
+/* ==========================================
+   Brick Breaker 게임 - CSS 스타일시트
+   이 파일은 게임의 전체적인 디자인을 담당합니다.
+   ========================================== */
+
+/* 
+  1. CSS 변수 설정 (Design Tokens)
+  자주 사용하는 색상이나 설정을 변수로 만들어서 필요할 때 꺼내 씁니다.
+  나중에 색상을 바꾸고 싶을 때 여기만 바꾸면 전체적으로 다 바뀝니다!
+*/
+:root {
+    --bg-color: #080710;                  /* 전체 배경색 (아주 어두운 남색) */
+    --card-bg: rgba(255, 255, 255, 0.03);  /* 게임 프레임 배경 (약간 투명한 흰색) */
+    --border-color: rgba(255, 255, 255, 0.08); /* 경계선 테두리 색 */
+    --primary-glow: rgba(0, 242, 254, 0.4);  /* 빛나는 효과용 하늘색 */
+    --secondary-glow: rgba(79, 172, 254, 0.4); /* 보조 네온 효과용 색상 */
+    --accent-color: #00f2fe;                 /* 강조색 */
+}
+
+/* 
+  2. 기본 브라우저 스타일 초기화
+  브라우저마다 기본으로 설정된 마진(여백)과 패딩을 없애서
+  우리가 원하는 디자인대로 오차 없이 배치하기 위함입니다.
+*/
+* {
+    box-sizing: border-box; /* 패딩과 테두리를 포함한 크기로 크기 계산 */
+    margin: 0;
+    padding: 0;
+}
+
+/* 
+  3. 전체 화면(body) 설정
+  웹페이지 화면의 전체적인 레이아웃을 설정합니다.
+*/
+body {
+    background-color: var(--bg-color); /* 설정해둔 어두운 배경색 적용 */
+    color: #ffffff;                    /* 글씨색은 흰색 */
+    font-family: 'Plus Jakarta Sans', sans-serif; /* 깔끔한 modern 폰트 지정 */
+    min-height: 100vh;                 /* 브라우저 화면의 꽉 찬 높이만큼 크기 확보 */
+    display: flex;                     /* 요소를 자유롭게 배치할 수 있는 Flexbox 사용 */
+    flex-direction: column;            /* 안의 내용물들을 세로로 일렬 정렬 */
+    align-items: center;               /* 가로축 기준으로 가운데 정렬 */
+    justify-content: center;           /* 세로축 기준으로 가운데 정렬 */
+    overflow: hidden;                  /* 화면 밖에 넘치는 요소가 있어도 스크롤바 감추기 */
+    position: relative;                /* 배경 네온 효과가 들어갈 기준 위치 설정 */
+}
+
+/* 
+  4. 배경 효과 (가상 요소 ::before)
+  배경에 신비로운 우주 느낌의 네온 그라데이션 원을 띄웁니다.
+*/
+body::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    /* 방사형 그라데이션으로 부드러운 네온 빛 원들을 그림 */
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(0, 242, 254, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(79, 172, 254, 0.03) 0%, transparent 40%);
+    z-index: -2; /* 실제 내용보다 뒤에 깔리도록 레이어 순서 설정 (-2) */
+    animation: pulse 10s ease-in-out infinite alternate; /* pulse 애니메이션 주기 */
+}
+
+/* 
+  5. 배경 격자무늬 효과 (가상 요소 ::after)
+  아케이드 오락실 느낌의 40px 크기의 미세한 격자 그리드를 씌웁니다.
+*/
+body::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: 40px 40px;
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+    z-index: -1; /* 네온 빛보다는 앞에, 실제 게임보다는 뒤에 배치 (-1) */
+}
+
+/* 
+  6. 서서히 커졌다 작아지는 배경 애니메이션 규칙
+*/
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+/* 
+  7. 메인 컨테이너 (정중앙 카드 배치)
+*/
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10; /* 배경보다 가장 위에 배치 */
+}
+
+/* 
+  8. 제목 헤더 영역 스타일
+*/
+header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* 메인 타이틀 네온 그라데이션 텍스트 효과 */
+h1 {
+    font-family: 'Orbitron', sans-serif; /* 오락실 느낌의 미래지향적 폰트 */
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 0.15em; /* 글자 간격 넓혀서 스타일리시하게 */
+    /* 글자 내부를 하늘색-파란색 그라데이션으로 채우는 고급 기법 */
+    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* 글씨 뒤에 은은한 파란색 그림자 빛 추가 */
+    text-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+/* 서브 타이틀 스타일 */
+.subtitle {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5); /* 50%의 반투명한 흰색으로 부드럽게 */
+    letter-spacing: 0.05em;
+}
+
+/* 
+  9. 게임 캔버스 외부 프레임 (유리 질감 느낌의 글래스모피즘 효과)
+*/
+.canvas-frame {
+    position: relative;
+    padding: 12px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.5),     /* 깊이감을 위한 큰 검은 그림자 */
+        0 0 30px rgba(0, 242, 254, 0.05);   /* 주변으로 퍼지는 은은한 파란 빛 */
+    backdrop-filter: blur(10px);            /* 뒤쪽 배경을 블러 처리해 유리가 낀 느낌 구현 */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* 호버 시 스무스한 전환 */
+}
+
+/* 프레임에 마우스를 올렸을 때(hover) 파랗게 빛이 더 나도록 설정 */
+.canvas-frame:hover {
+    border-color: rgba(0, 242, 254, 0.3);
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 40px rgba(0, 242, 254, 0.15);
+}
+
+/* 
+  10. 실제 게임이 그려질 HTML 캔버스 스타일
+*/
+canvas {
+    display: block;
+    border-radius: 8px; /* 모서리 둥글게 */
+    background: #000000;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8); /* 캔버스 안쪽으로 지는 어두운 그림자 */
+}
+
+/* 
+  11. 하단 설명 글씨 영역
+*/
+footer {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.3); /* 30% 투명도로 아주 연하게 표시 */
+    letter-spacing: 0.05em;
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brick Breaker Arcade</title>
+    
+    <!-- Google Fonts에서 웹 폰트(디자인 글꼴) 가져오기 -->
+    <!-- Orbitron: 오락실 느낌의 숫자/영어 미래형 글꼴, Plus Jakarta Sans: 가독성 높은 현대적인 글꼴 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- 외부 스타일시트 파일(CSS) 연결하기 -->
+    <!-- 게임의 뒷배경, 네온 효과, 레이아웃 정렬 등 비주얼적인 요소를 불러옵니다. -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 메인 컨테이너: 화면 정중앙에 모든 요소를 모아줍니다. -->
+    <div class="container">
+        <!-- 상단 헤더 영역: 게임 이름과 서브 타이틀을 배치합니다. -->
+        <header>
+            <h1>Brick Breaker</h1>
+            <p class="subtitle">HTML5 CANVAS ARCADE GAME</p>
+        </header>
+
+        <!-- 캔버스 프레임: 캔버스 외각에 네온 테두리 카드를 씌웁니다. -->
+        <div class="canvas-frame">
+            <!-- 캔버스(Canvas) 태그: 자바스크립트를 이용해 게임 그래픽을 직접 그릴 종이판입니다. -->
+            <!-- 가로 800픽셀, 세로 600픽셀 규격으로 설정해 줍니다. -->
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+        </div>
+
+        <!-- 하단 푸터 영역: 게임 조작 방법을 간단히 설명합니다. -->
+        <footer>
+            <p>Use Left/Right Arrow keys to move the paddle.</p>
+        </footer>
+    </div>
+
+    <!-- 외부 스크립트 파일(JS) 연결하기 -->
+    <!-- 게임의 핵심 동역학 물리 연산, 충돌 판정, 그리기 루프 등이 코딩되어 있습니다. -->
+    <!-- HTML 구조가 브라우저에 모두 그려진 뒤 실행되도록 <body> 맨 하단에 로드합니다. -->
+    <script src="game.js"></script>
+</body>
+</html>
